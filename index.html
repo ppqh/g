@@ -40,6 +40,7 @@
             margin-bottom: 1.5rem;
         }
 
+        /* ===== テキスト入力 ===== */
         .input-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -48,7 +49,7 @@
         }
         .input-row textarea {
             width: 100%;
-            min-height: 120px;
+            min-height: 100px;
             background: #1e1e32;
             border: 2px solid #444;
             padding: 0.75rem 1rem;
@@ -93,81 +94,93 @@
         }
         .btn-row button.swap-btn:hover { background: #5a9fd4; }
 
-        /* ===== 項目入力エリア ===== */
-        .items-area {
-            background: #1e1e32;
-            border-radius: 10px;
-            padding: 1rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid #333;
+        /* ===== テーブル（Excel風） ===== */
+        .table-area {
+            margin-top: 1.5rem;
         }
-        .items-area .items-title {
+        .table-area .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .table-area .table-header .title {
             font-family: 'Mochiy Pop One', sans-serif;
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             color: #888;
             letter-spacing: 1px;
-            margin-bottom: 0.4rem;
         }
-        .items-area .items-input {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            align-items: center;
-        }
-        .items-area .items-input input {
-            background: #1a1a2e;
-            border: 1px solid #444;
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            color: #fff;
-            font-size: 0.8rem;
-            font-family: 'Kiwi Maru', sans-serif;
-            outline: none;
-            min-width: 80px;
-            transition: border-color 0.3s;
-        }
-        .items-area .items-input input:focus { border-color: #ffb3c6; }
-        .items-area .items-input input::placeholder { color: #555; }
-        .items-area .items-input .add-btn {
-            background: #ffb3c6;
+        .table-area .table-header .add-row-btn {
+            background: #7bed9f;
             color: #1a1a2e;
             border: none;
-            padding: 0.4rem 1rem;
+            padding: 0.3rem 1rem;
             border-radius: 6px;
             font-size: 0.8rem;
             font-family: 'Mochiy Pop One', sans-serif;
             font-weight: bold;
             cursor: pointer;
             transition: background 0.2s;
-            white-space: nowrap;
         }
-        .items-area .items-input .add-btn:hover { background: #ff8fab; }
+        .table-area .table-header .add-row-btn:hover { background: #5cdb8a; }
 
-        .items-area .item-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-top: 0.5rem;
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
         }
-        .items-area .item-tags .tag {
-            background: #2d2d44;
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            color: #aaa;
+        .compare-table th,
+        .compare-table td {
+            padding: 0.4rem 0.6rem;
             border: 1px solid #444;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
+            text-align: center;
         }
-        .items-area .item-tags .tag .del {
+        .compare-table thead th {
+            background: #1e1e32;
+            color: #ffb3c6;
+            font-family: 'Mochiy Pop One', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        .compare-table tbody td:first-child {
+            text-align: left;
+        }
+        .compare-table tbody td input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 0.85rem;
+            font-family: 'Kiwi Maru', sans-serif;
+            outline: none;
+            padding: 0.2rem 0;
+            text-align: center;
+        }
+        .compare-table tbody td input:focus {
+            border-bottom: 2px solid #ffb3c6;
+        }
+        .compare-table tbody td input::placeholder {
+            color: #444;
+        }
+        .compare-table tbody td:first-child input {
+            text-align: left;
+            color: #aaa;
+        }
+
+        .compare-table tbody .del-row-btn {
+            background: none;
+            border: none;
             color: #555;
             cursor: pointer;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            padding: 0 4px;
         }
-        .items-area .item-tags .tag .del:hover { color: #ff6b6b; }
+        .compare-table tbody .del-row-btn:hover {
+            color: #ff6b6b;
+        }
 
-        /* ===== 結果テーブル ===== */
+        /* ===== 結果 ===== */
         .result-box {
             display: none;
             margin-top: 1.5rem;
@@ -201,7 +214,6 @@
             color: #888;
             font-size: 0.8rem;
             font-family: 'Mochiy Pop One', sans-serif;
-            letter-spacing: 0.5px;
         }
         .result-table tbody td.win {
             color: #7bed9f;
@@ -229,10 +241,12 @@
             .container { padding: 1.5rem; }
             h1 { font-size: 1.3rem; }
             .input-row { grid-template-columns: 1fr; }
+            .compare-table { font-size: 0.75rem; }
+            .compare-table th,
+            .compare-table td { padding: 0.2rem 0.3rem; }
             .result-table { font-size: 0.75rem; }
             .result-table th,
             .result-table td { padding: 0.3rem 0.4rem; }
-            .items-area .items-input input { min-width: 60px; font-size: 0.7rem; }
         }
     </style>
 </head>
@@ -253,18 +267,28 @@
             <button id="clearBtn" class="clear-btn">クリア</button>
         </div>
 
-        <!-- ===== 項目自由入力 ===== -->
-        <div class="items-area">
-            <div class="items-title">比較項目（自由に入力）</div>
-            <div class="items-input">
-                <input type="text" id="itemInput" placeholder="項目名" />
-                <button class="add-btn" id="addItemBtn">追加</button>
-                <button class="add-btn" id="addDefaultBtn" style="background:#555;color:#eee;">デフォルト追加</button>
+        <!-- ===== Excel風テーブル（行追加型） ===== -->
+        <div class="table-area">
+            <div class="table-header">
+                <span class="title">比較項目（行を追加して入力）</span>
+                <button class="add-row-btn" id="addRowBtn">+ 行を追加</button>
             </div>
-            <div class="item-tags" id="itemTags"></div>
+            <table class="compare-table" id="compareTable">
+                <thead>
+                    <tr>
+                        <th style="width:30%;">項目名</th>
+                        <th style="width:30%;">テキスト1の値</th>
+                        <th style="width:30%;">テキスト2の値</th>
+                        <th style="width:10%;"></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- デフォルトで3行 -->
+                </tbody>
+            </table>
         </div>
 
-        <!-- ===== 結果（表） ===== -->
+        <!-- ===== 結果 ===== -->
         <div class="result-box" id="resultBox">
             <table class="result-table">
                 <thead>
@@ -292,95 +316,139 @@
         const clearBtn = document.getElementById('clearBtn');
         const resultBox = document.getElementById('resultBox');
         const resultBody = document.getElementById('resultBody');
-
-        const itemInput = document.getElementById('itemInput');
-        const addItemBtn = document.getElementById('addItemBtn');
-        const addDefaultBtn = document.getElementById('addDefaultBtn');
-        const itemTags = document.getElementById('itemTags');
+        const tableBody = document.getElementById('tableBody');
+        const addRowBtn = document.getElementById('addRowBtn');
 
         // ================================================================
-        // ★★★ 項目管理 ★★★
+        // ★★★ 行管理 ★★★
         // ================================================================
-        let items = [];
-
-        function loadItems() {
-            const saved = localStorage.getItem('compare_items');
-            if (saved) {
-                items = JSON.parse(saved);
-            } else {
-                items = ['文字数', '単語数', '行数', '英字数', '数字数', '記号数'];
-            }
-            renderTags();
-        }
-
-        function saveItems() {
-            localStorage.setItem('compare_items', JSON.stringify(items));
-        }
-
-        function renderTags() {
-            if (items.length === 0) {
-                itemTags.innerHTML = '<span style="color:#555;font-size:0.7rem;">項目がありません</span>';
-                return;
-            }
-            let html = '';
-            items.forEach((item, index) => {
-                html += `
-                    <span class="tag">
-                        ${item}
-                        <span class="del" data-index="${index}">×</span>
-                    </span>
-                `;
-            });
-            itemTags.innerHTML = html;
+        function addRow(item = '', val1 = '', val2 = '') {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="text" class="item-input" value="${item}" placeholder="項目名" /></td>
+                <td><input type="text" class="val1-input" value="${val1}" placeholder="値" /></td>
+                <td><input type="text" class="val2-input" value="${val2}" placeholder="値" /></td>
+                <td><button class="del-row-btn">×</button></td>
+            `;
+            tableBody.appendChild(tr);
 
             // 削除ボタン
-            document.querySelectorAll('.tag .del').forEach(el => {
-                el.addEventListener('click', () => {
-                    const idx = parseInt(el.dataset.index);
-                    items.splice(idx, 1);
-                    saveItems();
-                    renderTags();
-                    if (resultBox.classList.contains('show')) compare();
-                });
+            tr.querySelector('.del-row-btn').addEventListener('click', () => {
+                if (tableBody.children.length <= 1) {
+                    alert('最低1行は必要です');
+                    return;
+                }
+                tr.remove();
             });
+
+            // 入力イベント（自動比較はしない - 手動で比較ボタンを押す）
         }
 
-        function addItem(name) {
-            const trimmed = name.trim();
-            if (!trimmed) return;
-            if (items.includes(trimmed)) {
-                alert('同じ項目が既にあります');
+        // ================================================================
+        // ★★★ デフォルト行 ★★★
+        // ================================================================
+        function initDefaultRows() {
+            const defaults = [
+                ['文字数', '', ''],
+                ['単語数', '', ''],
+                ['行数', '', '']
+            ];
+            defaults.forEach(([item, v1, v2]) => addRow(item, v1, v2));
+        }
+
+        // ================================================================
+        // ★★★ 行データ取得 ★★★
+        // ================================================================
+        function getRowData() {
+            const rows = [];
+            const trs = tableBody.querySelectorAll('tr');
+            trs.forEach(tr => {
+                const inputs = tr.querySelectorAll('input');
+                if (inputs.length === 3) {
+                    rows.push({
+                        item: inputs[0].value.trim() || '(無名)',
+                        val1: inputs[1].value.trim(),
+                        val2: inputs[2].value.trim()
+                    });
+                }
+            });
+            return rows;
+        }
+
+        // ================================================================
+        // ★★★ 比較実行 ★★★
+        // ================================================================
+        function compare() {
+            const t1 = text1.value;
+            const t2 = text2.value;
+
+            if (!t1 && !t2) {
+                alert('テキストを入力してください');
                 return;
             }
-            items.push(trimmed);
-            saveItems();
-            renderTags();
-            if (resultBox.classList.contains('show')) compare();
-        }
 
-        addItemBtn.addEventListener('click', () => {
-            addItem(itemInput.value);
-            itemInput.value = '';
-            itemInput.focus();
-        });
-
-        addDefaultBtn.addEventListener('click', () => {
-            const defaults = ['文字数', '単語数', '行数', '英字数', '数字数', '記号数'];
-            defaults.forEach(d => {
-                if (!items.includes(d)) items.push(d);
-            });
-            saveItems();
-            renderTags();
-            if (resultBox.classList.contains('show')) compare();
-        });
-
-        itemInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                addItem(itemInput.value);
-                itemInput.value = '';
+            const rows = getRowData();
+            if (rows.length === 0) {
+                alert('比較項目がありません');
+                return;
             }
-        });
+
+            // テキスト分析
+            const stats1 = analyzeText(t1);
+            const stats2 = analyzeText(t2);
+
+            // 項目名→キー変換
+            const keyMap = {
+                '文字数': 'chars',
+                '単語数': 'words',
+                '行数': 'lines',
+                '英字数': 'letters',
+                '数字数': 'digits',
+                '記号数': 'symbols',
+                'スペース数': 'spaces',
+                '母音数': 'vowels',
+                '子音数': 'consonants'
+            };
+
+            let html = '';
+            rows.forEach(row => {
+                const key = keyMap[row.item];
+                let v1, v2;
+
+                if (row.val1 !== '' && row.val2 !== '') {
+                    // 手動入力値を使用
+                    v1 = row.val1;
+                    v2 = row.val2;
+                } else if (key && stats1[key] !== undefined) {
+                    // 自動計算
+                    v1 = stats1[key] ?? 0;
+                    v2 = stats2[key] ?? 0;
+                } else {
+                    v1 = '-';
+                    v2 = '-';
+                }
+
+                let cls1 = '', cls2 = '';
+                if (v1 !== '-' && v2 !== '-' && !isNaN(v1) && !isNaN(v2)) {
+                    const n1 = parseFloat(v1);
+                    const n2 = parseFloat(v2);
+                    if (n1 > n2) { cls1 = 'win'; cls2 = 'lose'; }
+                    else if (n2 > n1) { cls1 = 'lose'; cls2 = 'win'; }
+                    else { cls1 = 'draw'; cls2 = 'draw'; }
+                }
+
+                html += `
+                    <tr>
+                        <td>${row.item}</td>
+                        <td class="${cls1}">${v1}</td>
+                        <td class="${cls2}">${v2}</td>
+                    </tr>
+                `;
+            });
+
+            resultBody.innerHTML = html;
+            resultBox.classList.add('show');
+        }
 
         // ================================================================
         // ★★★ テキスト分析 ★★★
@@ -400,73 +468,6 @@
         }
 
         // ================================================================
-        // ★★★ 比較実行 ★★★
-        // ================================================================
-        function compare() {
-            const t1 = text1.value;
-            const t2 = text2.value;
-
-            if (!t1 && !t2) {
-                alert('テキストを入力してください');
-                return;
-            }
-
-            if (items.length === 0) {
-                alert('比較項目を追加してください');
-                return;
-            }
-
-            const stats1 = analyzeText(t1);
-            const stats2 = analyzeText(t2);
-
-            // 項目名→キー変換
-            const keyMap = {
-                '文字数': 'chars',
-                '単語数': 'words',
-                '行数': 'lines',
-                '英字数': 'letters',
-                '数字数': 'digits',
-                '記号数': 'symbols',
-                'スペース数': 'spaces',
-                '母音数': 'vowels',
-                '子音数': 'consonants'
-            };
-
-            let html = '';
-            items.forEach(item => {
-                const key = keyMap[item];
-                let v1, v2;
-
-                if (key && stats1[key] !== undefined) {
-                    v1 = stats1[key] ?? 0;
-                    v2 = stats2[key] ?? 0;
-                } else {
-                    // カスタム項目は計算できないので「-」を表示
-                    v1 = '-';
-                    v2 = '-';
-                }
-
-                let cls1 = '', cls2 = '';
-                if (v1 !== '-' && v2 !== '-') {
-                    if (v1 > v2) { cls1 = 'win'; cls2 = 'lose'; }
-                    else if (v2 > v1) { cls1 = 'lose'; cls2 = 'win'; }
-                    else { cls1 = 'draw'; cls2 = 'draw'; }
-                }
-
-                html += `
-                    <tr>
-                        <td>${item}</td>
-                        <td class="${cls1}">${v1}</td>
-                        <td class="${cls2}">${v2}</td>
-                    </tr>
-                `;
-            });
-
-            resultBody.innerHTML = html;
-            resultBox.classList.add('show');
-        }
-
-        // ================================================================
         // ★★★ 入れ替え・クリア ★★★
         // ================================================================
         function swap() {
@@ -480,6 +481,9 @@
             text1.value = '';
             text2.value = '';
             resultBox.classList.remove('show');
+            // 行をリセット
+            tableBody.innerHTML = '';
+            initDefaultRows();
         }
 
         // ================================================================
@@ -488,6 +492,7 @@
         compareBtn.addEventListener('click', compare);
         swapBtn.addEventListener('click', swap);
         clearBtn.addEventListener('click', clearAll);
+        addRowBtn.addEventListener('click', () => addRow());
 
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -499,7 +504,7 @@
         // ================================================================
         // ★★★ 初期化 ★★★
         // ================================================================
-        loadItems();
+        initDefaultRows();
     </script>
 
 </body>
